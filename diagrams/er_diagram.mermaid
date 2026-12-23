@@ -1,0 +1,90 @@
+erDiagram
+    UNIT ||--o{ PRODUCT : "единица измерения"
+    UNIT ||--o{ MATERIAL : "единица измерения"
+
+    CATEGORY ||--o{ MATERIAL : "категория"
+
+    MANUFACTURER ||--o{ MATERIAL : "изготавливает"
+
+    CUSTOMER ||--o{ CUSTOMER_ORDER : "оформляет"
+
+    CUSTOMER_ORDER ||--|{ ORDER_ITEM : "содержит"
+    PRODUCT ||--o{ ORDER_ITEM : "заказывается"
+
+    PRODUCT ||--o{ SPECIFICATION : "имеет спецификацию"
+    PRODUCT ||--o{ PRODUCTION : "производится"
+    SPECIFICATION ||--|{ SPECIFICATION_ITEM : "содержит"
+    MATERIAL ||--o{ SPECIFICATION_ITEM : "используется"
+
+    ORDER_ITEM o|--o{ PRODUCTION : "изготавливается"
+    SPECIFICATION ||--o{ PRODUCTION : "используется при производстве"
+    UNIT {
+        int id PK
+        varchar name
+        varchar full_name
+    }
+    CATEGORY {
+        int id PK
+        varchar name
+    }
+    MANUFACTURER {
+        int id PK
+        varchar name
+    }
+    PRODUCT {
+        int id PK
+        varchar code
+        varchar name
+        int unit_id FK
+        decimal price
+    }
+    MATERIAL {
+        int id PK
+        varchar code
+        varchar name
+        int unit_id FK
+        int manufacturer_id FK
+        int category_id FK
+        decimal price
+    }
+    CUSTOMER {
+        varchar id PK
+        varchar name
+        varchar inn
+        varchar address
+        varchar phone
+        boolean salesman
+        boolean buyer
+    }
+    CUSTOMER_ORDER {
+        int id PK
+        date order_date
+        varchar customer_id FK
+        decimal total
+        decimal total_cost
+    }
+    ORDER_ITEM {
+        int id PK
+        int order_id FK
+        varchar product_id FK
+        decimal quantity
+        decimal unit_price
+    }
+    SPECIFICATION {
+        int id PK
+        varchar product_id FK
+    }
+    SPECIFICATION_ITEM {
+        int id PK
+        int specification_id FK
+        varchar material_id FK
+        decimal quantity
+    }
+    PRODUCTION {
+        int id PK
+        date production_date
+        int order_item_id FK
+        varchar product_id FK
+        int specification_id FK
+        decimal quantity
+    }
