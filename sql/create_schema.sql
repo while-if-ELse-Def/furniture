@@ -90,6 +90,23 @@ CREATE TABLE app_user (
     full_name VARCHAR(150) NOT NULL
 );
 
+CREATE TABLE order_september (
+    id INTEGER PRIMARY KEY,
+    order_date DATE NOT NULL,
+    customer_id VARCHAR(10) NOT NULL,
+    total NUMERIC(8, 2) NOT NULL,
+    total_cost NUMERIC(8, 2) NOT NULL,
+    archived_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE order_september_item (
+    id INTEGER PRIMARY KEY,
+    order_id INTEGER NOT NULL REFERENCES order_september(id),
+    product_id INTEGER NOT NULL,
+    quantity DECIMAL(8, 3) NOT NULL,
+    unit_price DECIMAL(8, 2) NOT NULL
+);
+
 CREATE INDEX idx_product_unit ON product(unit_id);
 CREATE INDEX idx_material_unit ON material(unit_id);
 CREATE INDEX idx_material_category ON material(category_id);
