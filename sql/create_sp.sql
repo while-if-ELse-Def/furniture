@@ -1,9 +1,12 @@
+SET search_path TO furniture, public;
+
 CREATE OR REPLACE PROCEDURE sp_order_stats(
     p_start_date DATE,
     p_end_date DATE
 )
 LANGUAGE plpgsql AS $$
 BEGIN
+    PERFORM set_config('search_path', 'furniture, public', true);
     DELETE FROM order_stats;
     INSERT INTO order_stats (
         customer_id,

@@ -1,10 +1,13 @@
+SET search_path TO furniture, public;
 
--- Триггер пересчитывает total и total_cost заказа
+-- Триггер пересчитывает total и total_cost заказа.
+-- Имя trg_order_total — имя из задания. Функция учитывает себестоимость по спецификации.
 CREATE OR REPLACE FUNCTION fn_update_order_cost()
 RETURNS TRIGGER AS $$
 DECLARE
     v_order_id INTEGER;
 BEGIN
+    PERFORM set_config('search_path', 'furniture, public', true);
     -- CREATE для строкового триггера не существует.
     -- Создание строки обрабатывается операцией INSERT.
     IF TG_OP = 'INSERT' THEN
@@ -86,9 +89,9 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Делаем скрипт повторно запускаемым
-DROP TRIGGER IF EXISTS trg_order_cost ON order_item;
+DROP TRIGGER IF EXISTS trg_order_total ON order_item;
 
-CREATE TRIGGER trg_order_cost
+CREATE TRIGGER trg_order_total
 AFTER INSERT OR UPDATE OR DELETE ON order_item
 FOR EACH ROW
 EXECUTE FUNCTION fn_update_order_cost();

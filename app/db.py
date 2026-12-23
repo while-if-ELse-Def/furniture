@@ -25,6 +25,7 @@ class DB:
             connection = psycopg.connect(
                 **self.connection_params
             )
+            connection.execute("SET search_path TO furniture, public")
 
             return connection
 

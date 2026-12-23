@@ -139,14 +139,14 @@ class SpecificationsForm(tk.Toplevel):
                             m.name AS material_name,
                             si.quantity,
                             u.name AS unit_name
-                        FROM public.specification s
-                        JOIN public.product p
+                        FROM specification s
+                        JOIN product p
                             ON p.id = s.product_id
-                        JOIN public.specification_item si
+                        JOIN specification_item si
                             ON si.specification_id = s.id
-                        JOIN public.material m
+                        JOIN material m
                             ON m.id = si.material_id
-                        LEFT JOIN public.unit u
+                        LEFT JOIN unit u
                             ON u.id = m.unit_id
                         ORDER BY s.id, m.name;
                         """
