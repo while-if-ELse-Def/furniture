@@ -7,7 +7,7 @@ import psycopg
 from db import DB, DBError
 
 
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = Path(__file__).resolve().parent[1]
 PLACEHOLDER_COLOR = "#BDBDBD"
 DISCOUNT_COLOR = "#E53935"
 OUT_OF_STOCK_COLOR = "#9E9E9E"
@@ -196,6 +196,10 @@ class ProductsForm(tk.Toplevel):
         try:
             image = tk.PhotoImage(file=str(path))
         except tk.TclError:
-            return self.placeholder
+            try:
+                from PIL import Image, ImageTk
+                image = ImageTk.PhotoImage(Image.open(path))
+            except (OSError, tk.TclError):
+                return self.placeholder
         self.images.append(image)
         return image
