@@ -138,7 +138,7 @@ class CustomersForm(tk.Toplevel):
                             phone,
                             salesman AS is_salesman,
                             buyer AS is_buyer
-                        FROM public.customer
+                        FROM customer
                         """
                     )
 

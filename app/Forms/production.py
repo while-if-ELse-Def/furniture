@@ -139,8 +139,8 @@ class ProductionForm(tk.Toplevel):
                             pr.quantity,
                             pr.order_item_id,
                             pr.specification_id
-                        FROM public.production pr
-                        LEFT JOIN public.product p
+                        FROM production pr
+                        LEFT JOIN product p
                             ON p.id = pr.product_id
                         ORDER BY
                             pr.production_date DESC,

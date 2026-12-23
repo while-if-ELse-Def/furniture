@@ -130,8 +130,8 @@ class PricesForm(tk.Toplevel):
                                 p.name,
                                 p.price,
                                 u.name AS unit_name
-                            FROM public.product p
-                            LEFT JOIN public.unit u
+                            FROM product p
+                            LEFT JOIN unit u
                                 ON u.id = p.unit_id
 
                             UNION ALL
@@ -142,8 +142,8 @@ class PricesForm(tk.Toplevel):
                                 m.name,
                                 m.price,
                                 u.name AS unit_name
-                            FROM public.material m
-                            LEFT JOIN public.unit u
+                            FROM material m
+                            LEFT JOIN unit u
                                 ON u.id = m.unit_id
                         ) AS prices
                         ORDER BY item_type, name;

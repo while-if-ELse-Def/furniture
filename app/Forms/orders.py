@@ -123,8 +123,8 @@ class OrdersForm(tk.Toplevel):
                             c.name AS customer_name,
                             o.total,
                             o.total_cost
-                        FROM public.customer_order o
-                        LEFT JOIN public.customer c
+                        FROM customer_order o
+                        LEFT JOIN customer c
                             ON c.id = o.customer_id
                         ORDER BY o.order_date DESC, o.id DESC;
                         """
