@@ -18,6 +18,8 @@ erDiagram
 
     ORDER_ITEM o|--o{ PRODUCTION : "изготавливается"
     SPECIFICATION ||--o{ PRODUCTION : "используется при производстве"
+    CUSTOMER ||--|| ORDER_STATS : "включает статистику"
+    ORDER_SEPTEMBER ||--|{ ORDER_SEPTEMBER_ITEM : "содержит"
     UNIT {
         int id PK
         varchar name
@@ -87,4 +89,38 @@ erDiagram
         varchar product_id FK
         int specification_id FK
         decimal quantity
+    }
+
+    CUSTOMER {
+        string id PK
+    }
+
+    ORDER_STATS {
+        string customer_id PK, FK
+        int orders_count
+        decimal total_sum
+    }
+
+    APP_USER {
+        int id PK
+        string login UK
+        string password_hash
+        string full_name
+    }
+
+    ORDER_SEPTEMBER {
+        int id PK
+        date order_date
+        string customer_id
+        decimal total
+        decimal total_cost
+        datetime archived_at
+    }
+
+    ORDER_SEPTEMBER_ITEM {
+        int id PK
+        int order_id FK
+        int product_id
+        decimal quantity
+        decimal unit_price
     }
